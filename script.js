@@ -371,7 +371,7 @@ if (modalOverlay) modalOverlay.addEventListener("click", closeModal);
 const messageText =
 `Dear Mama,
 
-On your special day, I want to take a moment to express how grateful we are to have you in our lives. Thank you for your guidance, wisdom, and constant encouragement.
+On your special day, I want to take a moment to express how grateful I am to have you in my life. Thank you for your guidance, wisdom, and constant encouragement.
 
 May the upcoming year bring you boundless happiness, peace, great health, and continued success!
 
