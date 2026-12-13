@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Mama! 👑</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+  <!-- Animated Gradient Mesh Background Orbs -->
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
+
+  <!-- 1. UNLOCK GATE SCREEN -->
+  <section id="gate-screen" class="screen active-screen">
+    <div class="glass-card gate-card">
+      <div class="crown-icon"><i class="fa-solid fa-crown"></i></div>
+      <span class="badge">VIP Access</span>
+      <h1 class="script-title">For Ranjith Mama ✨</h1>
+      <p class="gate-sub">Enter your keyword to unlock your birthday surprise.</p>
+
+      <form id="unlock-form">
+        <div class="input-wrapper">
+          <i class="fa-solid fa-key input-icon"></i>
+          <input type="text" id="unlock-input" placeholder="Type keyword (e.g., Mama)..." autocomplete="off" />
+        </div>
+        <button type="submit" id="unlock-btn" class="btn btn-glow">Unlock Surprise 🎁</button>
+      </form>
+      <p id="gate-error" class="error-msg"></p>
+    </div>
+  </section>
+
+  <!-- 2. 3 - 2 - 1 INTRO COUNTDOWN SCREEN -->
+  <section id="intro-countdown-screen" class="screen hidden-screen">
+    <div class="intro-countdown-box">
+      <p class="intro-sub">Get ready, Mama...</p>
+      <div id="intro-number" class="intro-number">3</div>
+    </div>
+  </section>
+
+  <!-- 3. MAIN CELEBRATION SCREEN -->
+  <main id="main-content" class="screen hidden-screen">
+
+    <!-- Hero Section -->
+    <header class="hero">
+      <div class="hero-content">
+        <span class="badge"><i class="fa-solid fa-sparkles"></i> Birthday Edition</span>
+        <h1 id="hero-title" class="script-title gold-gradient-text">Happy Birthday, Mama!</h1>
+        <p class="hero-desc">Wishing the most wonderful person of my life, an extraordinary day filled with joy, laughter, and success.</p>
+
+        <div class="countdown-grid">
+          <div class="time-card"><span id="days">00</span><label>Days</label></div>
+          <div class="time-card"><span id="hours">00</span><label>Hours</label></div>
+          <div class="time-card"><span id="mins">00</span><label>Mins</label></div>
+          <div class="time-card"><span id="secs">00</span><label>Secs</label></div>
+        </div>
+
+        <div class="hero-actions">
+          <button id="audio-btn" type="button" class="btn btn-glow"><i class="fa-solid fa-pause"></i> Pause Music</button>
+        </div>
+      </div>
+      <audio id="bg-audio" src="Dheema.mp3" loop preload="auto"></audio>
+    </header>
+
+    <!-- Virtual Birthday Cake Section -->
+    <section class="section cake-section">
+      <h2 class="script-title">Make a Wish 🎂</h2>
+      <p class="section-hint">Tap on the glowing candles to blow them out!</p>
+
+      <div class="cake-container">
+        <div class="cake">
+          <div class="candles-wrapper">
+            <div class="candle" data-lit="true"><div class="flame"></div></div>
+            <div class="candle" data-lit="true"><div class="flame"></div></div>
+            <div class="candle" data-lit="true"><div class="flame"></div></div>
+          </div>
+          <div class="cake-top"></div>
+          <div class="cake-middle"></div>
+          <div class="cake-bottom"></div>
+          <div class="cake-plate"></div>
+        </div>
+
+        <div class="cake-actions">
+          <button id="blow-all-btn" type="button" class="btn btn-glass"><i class="fa-solid fa-wind"></i> Blow All Candles 💨</button>
+          <p id="wish-status" class="wish-status-text">Candles are glowing! Blow them out to complete your wish.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Digital Scratch-Off Card Section -->
+    <section class="section scratch-section">
+      <h2 class="script-title">Scratch & Reveal 🎫</h2>
+      <p class="section-hint">Use your mouse or finger to scratch off the metallic foil below!</p>
+
+      <div class="scratch-card-wrapper glass-card">
+        <div class="scratch-secret">
+          <h3>👑 To the Best Mama Ever 👑</h3>
+          <p>No matter how busy life gets, you are always my biggest support and caretaker. Let this birthday leads your life to a better version as you hope. Happy Birthday, Ranjith Mama! — Appu</p>
+        </div>
+        <canvas id="scratch-canvas"></canvas>
+      </div>
+    </section>
+
+    <!-- Interactive Envelope & Photo Drawer Section -->
+    <section class="section drawer-section">
+      <h2 class="script-title">Memory Chest 📸</h2>
+      <p class="section-hint">Click the envelope!</p>
+
+      <div class="chest-container">
+        <div id="envelope-trigger" class="envelope-trigger">
+          <div class="envelope-body"></div>
+          <div class="envelope-flap"></div>
+          <div class="envelope-heart"><i class="fa-solid fa-heart"></i></div>
+          <span class="open-label">Tap to Open</span>
+        </div>
+
+        <div id="photo-drawer" class="photo-drawer">
+          <div class="drawer-handle">
+            <span class="handle-bar"></span>
+            <span class="drawer-title">Our Memories (Scroll for more)</span>
+          </div>
+
+          <div class="drawer-scroll-container" id="drawer-grid">
+            <div class="drawer-card" data-caption="The very 1st meet.">
+              <img src="img9.jpeg" alt="The very 1st meet">
+              <span class="card-tag">The very 1st meet</span>
+            </div>
+            <div class="drawer-card" data-caption="Unforgettable moments together!">
+              <img src="img1.jpeg" alt="Unforgettable moments together!">
+              <span class="card-tag">Unforgettable moments together!</span>
+            </div>
+            <div class="drawer-card" data-caption="Endless smiles and laughter.">
+              <img src="img2.jpeg" alt="Endless smiles and laughter">
+              <span class="card-tag">Endless smiles and laughter</span>
+            </div>
+            <div class="drawer-card" data-caption="Always guiding me forward.">
+              <img src="img3.jpeg" alt="Always guiding me forward.">
+              <span class="card-tag">Always guiding me forward</span>
+            </div>
+            <div class="drawer-card" data-caption="Celebrating the best times.">
+              <img src="img4.jpeg" alt="Celebrating the best times">
+              <span class="card-tag">Celebrating the best times</span>
+            </div>
+            <div class="drawer-card" data-caption="Video Call attrocities.">
+              <img src="img5.jpeg" alt="Video Call attrocities">
+              <span class="card-tag">Video Call attrocities</span>
+            </div>
+            <div class="drawer-card" data-caption="Every snapshot tells a story.">
+              <img src="img6.jpeg" alt="Every snapshot tells a story">
+              <span class="card-tag">Every snapshot tells a story</span>
+            </div>
+            <div class="drawer-card" data-caption="Laughter that lights up.">
+              <img src="img7.jpeg" alt="Laughter that lights up">
+              <span class="card-tag">Laughter that lights up</span>
+            </div>
+            <div class="drawer-card" data-caption="My Strength, wisdom, and caretaker.">
+              <img src="img8.jpeg" alt="My Strength, wisdom, and caretaker>
+              <span class="card-tag">My Strength, wisdom, and </span>
+            </div>
+            <div class="drawer-card" data-caption="Grateful for all your support.">
+              <img src="img10.jpeg" alt="Grateful for all your support">
+              <span class="card-tag">Grateful for all your support</span>
+            </div>
+            <div class="drawer-card" data-caption="Moments we will always treasure.">
+              <img src="img11.jpeg" alt="Moments we will always treasure">
+              <span class="card-tag">Moments we will always treasure</span>
+            </div>
+            <div class="drawer-card" data-caption="Here is to many more years of joy!">
+              <img src="img12.jpeg" alt="Here is to many more years of joy!">
+              <span class="card-tag">Here is to many more years of joy!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Heartfelt Letter Section -->
+    <section class="section note-section">
+      <div class="glass-card note-card">
+        <div class="note-header">
+          <i class="fa-solid fa-envelope-open-text quote-icon"></i>
+          <h3 class="script-title">A Special Note For You</h3>
+        </div>
+        <div id="typewriter-text" class="typewriter-box"></div>
+        <div class="note-actions">
+          <button id="download-letter" type="button" class="btn btn-glass"><i class="fa-solid fa-download"></i> Download Letter 💌</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>Crafted with ❤️ by <span id="footer-name">APPU</span></p>
+      <button id="scroll-top" type="button" class="btn-top"><i class="fa-solid fa-arrow-up"></i> Top</button>
+    </footer>
+  </main>
+
+  <!-- Fullscreen Image Preview Modal -->
+  <div id="modal" class="modal hidden-modal">
+    <div class="modal-overlay"></div>
+    <div class="modal-body glass-card">
+      <button id="modal-close" type="button" class="modal-close-btn">&times;</button>
+      <img id="modal-img" src="" alt="Preview">
+      <p id="modal-caption" class="modal-caption"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
