@@ -470,41 +470,49 @@ body {
   100% { transform: translateX(-50%) rotate(2deg) scale(1.1); }
 }
 
-/* Digital Scratch-Off Card Styling */
+/* Digital Scratch-Off Card Styling (Uncropped on Laptop & Mobile) */
 .scratch-card-wrapper {
   position: relative;
   width: 100%;
   max-width: 480px;
-  height: 220px;
+  min-height: 230px;
   margin: 0 auto;
+  padding: 0;
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .scratch-secret {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  z-index: 1;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 30px;
+  gap: 8px;
+  padding: 20px 22px;
   text-align: center;
   background: linear-gradient(135deg, #1e293b, #0f172a);
 }
 
 .scratch-secret h3 {
   font-family: 'Great Vibes', cursive;
-  font-size: 2.6rem;
-  margin-bottom: 8px;
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0;
   color: var(--accent-pink);
 }
 
 .scratch-secret p {
   color: var(--text-main);
-  font-size: 1.05rem;
-  line-height: 1.5;
+  font-size: 0.94rem;
+  line-height: 1.45;
+  margin: 0;
 }
 
 #scratch-canvas {
@@ -512,6 +520,7 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
+  z-index: 2;
   cursor: crosshair;
   touch-action: none;
 }
@@ -609,7 +618,6 @@ body {
   letter-spacing: 1px;
 }
 
-/* Photo Drawer Container */
 /* Photo Drawer Container - Restored 1st Design */
 .photo-drawer {
   width: 100%;
@@ -825,4 +833,21 @@ footer {
   .countdown-grid { gap: 8px; }
   .time-card { min-width: 70px; padding: 12px; }
   .time-card span { font-size: 1.5rem; }
+
+  .scratch-card-wrapper {
+    min-height: 245px;
+  }
+
+  .scratch-secret {
+    padding: 16px 16px;
+  }
+
+  .scratch-secret h3 {
+    font-size: 1.65rem;
+  }
+
+  .scratch-secret p {
+    font-size: 0.86rem;
+    line-height: 1.4;
+  }
 }
